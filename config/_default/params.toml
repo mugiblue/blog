@@ -1,0 +1,62 @@
+mainSections = ["post"]
+rssFullContent = true
+SortBy = "default"
+
+[footer]
+since = 2026
+customText = ""
+
+[dateFormat]
+published = "2006-01-02"
+lastUpdated = "2006-01-02"
+
+[sidebar]
+compact = false
+emoji = "🛡️"
+avatar = ""
+
+[article]
+headingAnchor = true
+math = false
+toc = true
+readingTime = true
+
+[article.list]
+showTags = true
+
+[article.license]
+enabled = true
+default = "Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)"
+
+[widgets]
+homepage = [
+    { type = "search" },
+    { type = "archives", params = { limit = 5 } },
+    { type = "categories", params = { limit = 10 } },
+    { type = "tag-cloud", params = { limit = 20 } },
+]
+page = [{ type = "toc" }, { type = "tag-cloud", params = { limit = 20 } }]
+
+[opengraph.twitter]
+site = ""
+card = "summary_large_image"
+
+[colorScheme]
+toggle = true
+default = "auto"
+
+[imageProcessing]
+autoOrient = false
+
+[imageProcessing.content]
+enabled = true
+widths = [800, 1600, 2400]
+
+[imageProcessing.thumbnail]
+enabled = true
+
+[comments]
+enabled = false
+
+[cookies]
+enabled = false

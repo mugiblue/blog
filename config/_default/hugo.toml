@@ -1,0 +1,33 @@
+baseURL = "https://blog.pages.dev/"
+title = "mugiblue"
+theme = "hugo-theme-stack"
+
+# Theme i18n support — see themes/hugo-theme-stack/i18n for available languages
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+
+# Required for correct .Summary / .WordCount on Japanese content
+hasCJKLanguage = true
+
+enableRobotsTXT = true
+enableGitInfo = false
+
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[pagination]
+pagerSize = 10
+
+[permalinks]
+post = "/p/:slug/"
+page = "/:slug/"
+
+[taxonomies]
+tag = "tags"
+category = "categories"
+
+[sitemap]
+changefreq = "weekly"
+filename = "sitemap.xml"
+priority = 0.5

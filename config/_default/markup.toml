@@ -1,0 +1,28 @@
+[goldmark]
+[goldmark.extensions]
+[goldmark.extensions.passthrough]
+enable = true
+
+[goldmark.extensions.passthrough.delimiters]
+block = [["\\[", "\\]"], ["$$", "$$"]]
+inline = [["\\(", "\\)"]]
+
+[goldmark.renderer]
+## Required by Stack for raw HTML inside Markdown
+unsafe = true
+
+[tableOfContents]
+startLevel = 2
+endLevel = 4
+ordered = false
+
+# Class-based Chroma highlighting. Stack ships light/dark aware styles,
+# so noClasses must stay false.
+[highlight]
+noClasses = false
+codeFences = true
+guessSyntax = true
+lineNos = true
+lineNoStart = 1
+lineNumbersInTable = true
+tabWidth = 4
