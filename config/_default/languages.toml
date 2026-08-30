@@ -11,6 +11,22 @@ description = "Notes on offensive and defensive IT security."
 [en.params.sidebar]
 subtitle = "Notes on offensive and defensive IT security."
 
+[[en.menu.social]]
+identifier = "github"
+name = "GitHub"
+url = "https://github.com/mugiblue"
+
+[en.menu.social.params]
+icon = "brand-github"
+
+[[en.menu.social]]
+identifier = "rss"
+name = "RSS"
+url = "/index.xml"
+
+[en.menu.social.params]
+icon = "rss"
+
 [ja]
 label = "日本語"
 locale = "ja-jp"
@@ -23,3 +39,19 @@ description = "ITセキュリティに関する攻撃・防御の記録。"
 
 [ja.params.sidebar]
 subtitle = "ITセキュリティに関する攻撃・防御の記録。"
+
+[[ja.menu.social]]
+identifier = "github"
+name = "GitHub"
+url = "https://github.com/mugiblue"
+
+[ja.menu.social.params]
+icon = "brand-github"
+
+[[ja.menu.social]]
+identifier = "rss"
+name = "RSS"
+url = "/ja/index.xml"
+
+[ja.menu.social.params]
+icon = "rss"
