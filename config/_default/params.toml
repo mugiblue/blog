@@ -1,6 +1,8 @@
 mainSections = ["post"]
 rssFullContent = true
 SortBy = "default"
+# Resolved via resources.Get — path is relative to assets/
+favicon = "img/favicon.png"
 
 [footer]
 since = 2026
@@ -13,7 +15,7 @@ lastUpdated = "2006-01-02"
 [sidebar]
 compact = false
 emoji = "🛡️"
-avatar = ""
+avatar = "img/avatar.jpg"
 
 [article]
 headingAnchor = true
