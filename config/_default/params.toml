@@ -42,9 +42,9 @@ site = ""
 card = "summary_large_image"
 
 [colorScheme]
-# No toggle in the sidebar; "auto" keeps following the OS preference.
+# No toggle in the sidebar; the site is always light.
 toggle = false
-default = "auto"
+default = "light"
 
 [imageProcessing]
 autoOrient = false
