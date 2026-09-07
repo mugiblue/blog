@@ -2,9 +2,9 @@ baseURL = "https://bluemugi.dev/"
 title = "mugiblue"
 theme = "hugo-theme-stack"
 
-# Theme i18n support — see themes/hugo-theme-stack/i18n for available languages
+# Single-language site (English chrome). Individual posts may be written in
+# Japanese and tagged "日本語" — see archetypes/post.md.
 defaultContentLanguage = "en"
-defaultContentLanguageInSubdir = false
 
 # Required for correct .Summary / .WordCount on Japanese content
 hasCJKLanguage = true
