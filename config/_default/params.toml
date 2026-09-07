@@ -42,7 +42,8 @@ site = ""
 card = "summary_large_image"
 
 [colorScheme]
-toggle = true
+# No toggle in the sidebar; "auto" keeps following the OS preference.
+toggle = false
 default = "auto"
 
 [imageProcessing]
