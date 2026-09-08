@@ -1,5 +1,5 @@
 baseURL = "https://bluemugi.dev/"
-title = "mugiblue"
+title = "bluemugi"
 theme = "hugo-theme-stack"
 
 # Single-language site (English chrome). Individual posts may be written in
