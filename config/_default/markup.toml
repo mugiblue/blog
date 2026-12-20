@@ -8,7 +8,7 @@ block = [["\\[", "\\]"], ["$$", "$$"]]
 inline = [["\\(", "\\)"]]
 
 [goldmark.renderer]
-## Required by Stack for raw HTML inside Markdown
+# Allow raw HTML inside Markdown
 unsafe = true
 
 [tableOfContents]
@@ -16,8 +16,8 @@ startLevel = 2
 endLevel = 4
 ordered = false
 
-# Class-based Chroma highlighting. Stack ships light/dark aware styles,
-# so noClasses must stay false.
+# Class-based Chroma highlighting; styles live in assets/css/syntax.css
+# (regenerate with: hugo gen chromastyles --style=github > assets/css/syntax.css).
 [highlight]
 noClasses = false
 codeFences = true

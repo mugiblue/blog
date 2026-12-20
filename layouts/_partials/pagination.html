@@ -1,0 +1,7 @@
+{{- $p := .Paginator }}
+{{- if gt $p.TotalPages 1 }}
+<nav class="pagination">
+    {{- with $p.Prev }}<a href="{{ .URL }}">← Newer</a>{{ else }}<span></span>{{ end }}
+    {{- with $p.Next }}<a href="{{ .URL }}">Older →</a>{{ end }}
+</nav>
+{{- end }}

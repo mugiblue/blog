@@ -1,0 +1,45 @@
+{{ define "main" }}
+<article>
+    {{- with .Params.avatar }}
+    {{- with resources.Get . }}
+    {{- $img := .Fill "256x256 q90" }}
+    <img class="avatar" src="{{ $img.RelPermalink }}" width="128" height="128" alt="Avatar">
+    {{- end }}
+    {{- end }}
+    <h1 class="page-title title">{{ .Title }}</h1>
+    {{- if eq .Type "post" }}
+    {{ partial "post-meta.html" . }}
+    {{- end }}
+
+    {{- $toc := .Params.toc | default site.Params.article.toc }}
+    {{- if and $toc (eq .Type "post") (gt (len (findRE "<h[2-4]" .Content)) 2) }}
+    <details class="toc">
+        <summary>Contents</summary>
+        {{ .TableOfContents }}
+    </details>
+    {{- end }}
+
+    <div class="prose">
+        {{ .Content }}
+    </div>
+
+    {{- if eq .Type "post" }}
+    <footer class="post-footer">
+        {{- with .GetTerms "tags" }}
+        <p class="tags">
+            {{- range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> {{ end }}
+        </p>
+        {{- end }}
+        {{- if site.Params.article.license.enabled }}
+        {{- with .Params.license | default site.Params.article.license.default }}
+        <p class="license">{{ . | markdownify }}</p>
+        {{- end }}
+        {{- end }}
+        <nav class="prev-next">
+            {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+            {{- with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+        </nav>
+    </footer>
+    {{- end }}
+</article>
+{{ end }}

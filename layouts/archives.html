@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- $pages := where site.RegularPages "Section" "in" site.Params.mainSections }}
+    {{- range $pages.GroupByDate "2006" }}
+    <h2 class="section-title">{{ .Key }}</h2>
+    {{ partial "post-list.html" .Pages }}
+    {{- end }}
+    {{- with site.Taxonomies.categories }}
+    <h2 class="section-title">Categories</h2>
+    <ul class="term-list">
+        {{- range .Alphabetical }}
+        <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="count">{{ .Count }}</span></li>
+        {{- end }}
+    </ul>
+    {{- end }}
+    {{- with site.Taxonomies.tags }}
+    <h2 class="section-title">Tags</h2>
+    <p class="tags">
+        {{- range .Alphabetical }}<a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}</a> {{ end }}
+    </p>
+    {{- end }}
+</section>
+{{ end }}

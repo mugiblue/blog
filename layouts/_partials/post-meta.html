@@ -1,0 +1,13 @@
+<p class="meta">
+    {{- $fmt := site.Params.dateFormat.published | default "January 2, 2006" }}
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $fmt }}</time>
+    {{- if gt (.Lastmod.Sub .Date).Hours 24 }}
+    · updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format (site.Params.dateFormat.lastUpdated | default $fmt) }}</time>
+    {{- end }}
+    {{- if (.Params.readingTime | default site.Params.article.readingTime) }}
+    · {{ .ReadingTime }} min read
+    {{- end }}
+    {{- with .GetTerms "categories" }}
+    · {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.LinkTitle }}</a>{{ end }}
+    {{- end }}
+</p>

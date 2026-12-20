@@ -1,65 +1,25 @@
 mainSections = ["post"]
 rssFullContent = true
-SortBy = "default"
 # Resolved via resources.Get — path is relative to assets/
 favicon = "img/favicon.png"
 
 [footer]
-since = 2026
 customText = ""
 
 [dateFormat]
-published = "2006-01-02"
-lastUpdated = "2006-01-02"
-
-[sidebar]
-compact = false
-# Display name under the avatar; falls back to the site title when unset.
-name = "yamarin"
-avatar = "img/avatar.jpg"
+list = "January 2, 2006"
+published = "January 2, 2006"
+lastUpdated = "January 2, 2006"
 
 [article]
 headingAnchor = true
-math = false
 toc = true
 readingTime = true
-
-[article.list]
-showTags = true
 
 [article.license]
 enabled = true
 default = "Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)"
 
-[widgets]
-homepage = [
-    { type = "archives", params = { limit = 5 } },
-    { type = "categories", params = { limit = 10 } },
-    { type = "tag-cloud", params = { limit = 20 } },
-]
-page = [{ type = "toc" }, { type = "tag-cloud", params = { limit = 20 } }]
-
 [opengraph.twitter]
 site = ""
 card = "summary_large_image"
-
-[colorScheme]
-# No toggle in the sidebar; the site is always light.
-toggle = false
-default = "light"
-
-[imageProcessing]
-autoOrient = false
-
-[imageProcessing.content]
-enabled = true
-widths = [800, 1600, 2400]
-
-[imageProcessing.thumbnail]
-enabled = true
-
-[comments]
-enabled = false
-
-[cookies]
-enabled = false

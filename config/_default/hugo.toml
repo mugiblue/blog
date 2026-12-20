@@ -1,6 +1,5 @@
-baseURL = "https://bluemugi.dev/"
+baseURL = "https://yamarin.me/"
 title = "bluemugi"
-theme = "hugo-theme-stack"
 
 # Single-language site (English chrome). Individual posts may be written in
 # Japanese and tagged "日本語" — see archetypes/post.md.
