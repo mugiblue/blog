@@ -1,11 +1,9 @@
 [en]
 label = "English"
 locale = "en-us"
-title = "yamarin"
+title = "blog"
 weight = 1
 
-[en.params]
-description = "Notes on offensive and defensive IT security."
 
 [[en.menu.social]]
 identifier = "github"
