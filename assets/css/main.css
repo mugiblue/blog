@@ -286,7 +286,12 @@ code, pre { font-family: var(--mono); }
 }
 
 /* Chroma line-number tables (lineNumbersInTable = true) */
-.prose .highlight { margin: 1.5rem 0; }
+.prose .highlight {
+    margin: 1.5rem 0;
+    /* The line-number table grows with long lines; scroll inside the column instead of widening the page. */
+    overflow-x: auto;
+    scrollbar-width: none;
+}
 .prose .highlight pre { margin: 0; }
 .prose .highlight .chroma { background: var(--code-bg); }
 
