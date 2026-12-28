@@ -1,5 +1,5 @@
 ---
-title: "Archives"
+title: "archives"
 slug: "archives"
 layout: "archives"
 menu:
