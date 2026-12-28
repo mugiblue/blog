@@ -1,5 +1,3 @@
-# Visible heading on the home page; the HTML title uses the site title.
-homeHeading = "blog"
 mainSections = ["post"]
 rssFullContent = true
 # Resolved via resources.Get — path is relative to assets/
