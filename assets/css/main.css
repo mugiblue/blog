@@ -89,6 +89,19 @@ article > .page-title { margin-bottom: 0.5rem; }
 
 .lead { margin: 0 0 1rem; color: var(--text); }
 
+/* Home: full posts, one after another */
+.home { position: relative; }
+
+.home-post + .home-post,
+.home-post:first-of-type { margin-top: 3rem; }
+.home-post + .home-post { padding-top: 3rem; border-top: 1px solid var(--border); }
+
+.home-post > .page-title a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--subtle);
+    text-underline-offset: 4px;
+}
+
 /* Post list */
 .posts { margin: 2rem 0; }
 

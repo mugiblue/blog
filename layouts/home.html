@@ -1,16 +1,28 @@
 {{ define "main" }}
-<section>
-    <h1 class="page-title">{{ site.Title }}</h1>
-    {{- with .Content }}
-    <div class="prose">{{ . }}</div>
-    {{- else }}
-    {{- with site.Params.description }}<p class="lead">{{ . }}</p>{{ end }}
-    {{- end }}
-    {{- $pages := where site.RegularPages "Section" "in" site.Params.mainSections }}
-    {{- $paginator := .Paginate $pages }}
-    <div class="posts">
-        {{ partial "post-list.html" $paginator.Pages }}
-    </div>
-    {{ partial "pagination.html" . }}
-</section>
+{{- $pages := where site.RegularPages "Section" "in" site.Params.mainSections }}
+{{- $paginator := .Paginate $pages 5 }}
+<div class="home">
+    <section class="home-posts">
+        <h1 class="page-title">{{ site.Title }}</h1>
+        {{- with .Content }}
+        <div class="prose">{{ . }}</div>
+        {{- else }}
+        {{- with site.Params.description }}<p class="lead">{{ . }}</p>{{ end }}
+        {{- end }}
+
+        {{- range $paginator.Pages }}
+        <article class="home-post" id="post-{{ .Slug | default .File.ContentBaseName | urlize }}">
+            <h2 class="page-title title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            {{ partial "post-meta.html" . }}
+            <div class="prose">
+                {{/* In-post fragment links point to the post's own page: headings may repeat across posts here. */}}
+                {{ .Content | replaceRE `href="#` (printf `href="%s#` .RelPermalink) | safeHTML }}
+            </div>
+        </article>
+        {{- end }}
+
+        {{ partial "pagination.html" . }}
+    </section>
+
+</div>
 {{ end }}
