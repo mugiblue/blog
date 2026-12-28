@@ -1,8 +1,8 @@
-# yamarin.me
+# blog
 
-Content and theme for [yamarin.me](https://yamarin.me), built with [Hugo](https://gohugo.io).
+This is the content and theme for my personal blog, built with Hugo.
 
 ## License
 
-- **Code** (layouts, styles, scripts, configuration and archetypes): [MIT](LICENSE).
-- **Writing** (everything under `content/`): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), as noted on each post.
+- Source: [MIT](LICENSE)
+- Blog content: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
