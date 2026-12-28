@@ -10,6 +10,25 @@
         {{- with site.Params.description }}<p class="lead">{{ . }}</p>{{ end }}
         {{- end }}
 
+        {{- with $paginator.Pages }}
+        {{/* Before the posts in the HTML: shown here on small screens, moved to the right margin on wide ones. */}}
+        <aside class="home-index" aria-label="Contents">
+            <nav>
+                <p class="home-index-title">Contents</p>
+                <ol>
+                    {{- range . }}
+                    <li>
+                        <a href="#post-{{ .Slug | default .File.ContentBaseName | urlize }}">
+                            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (site.Params.dateFormat.list | default "January 2, 2006") }}</time>
+                            <span>{{ .Title }}</span>
+                        </a>
+                    </li>
+                    {{- end }}
+                </ol>
+            </nav>
+        </aside>
+        {{- end }}
+
         {{- range $paginator.Pages }}
         <article class="home-post" id="post-{{ .Slug | default .File.ContentBaseName | urlize }}">
             <h2 class="page-title title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
@@ -24,5 +43,9 @@
         {{ partial "pagination.html" . }}
     </section>
 
+    {{- with $paginator.Pages }}
+    {{- $js := resources.Get "js/home-index.js" | minify | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+    {{- end }}
 </div>
 {{ end }}

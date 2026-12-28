@@ -89,7 +89,7 @@ article > .page-title { margin-bottom: 0.5rem; }
 
 .lead { margin: 0 0 1rem; color: var(--text); }
 
-/* Home: full posts, one after another */
+/* Home: full posts with a sticky index in the right margin */
 .home { position: relative; }
 
 .home-post + .home-post,
@@ -101,6 +101,81 @@ article > .page-title { margin-bottom: 0.5rem; }
     text-decoration-color: var(--subtle);
     text-underline-offset: 4px;
 }
+
+/* Small screens: in the flow, between the title and the posts. */
+.home-index { margin: 2rem 0 0; }
+.home-index nav { animation: home-index-in 0.25s ease; }
+
+/*
+ * From 50rem, Contents sits in the right margin as soon as it fits, outside
+ * the 36rem column so the text does not move. Its width shrinks with the
+ * free space (12rem down to 9rem). Below 64rem the column is left-aligned,
+ * from 64rem it is centered (see body), so the free space differs.
+ */
+@media (min-width: 50rem) {
+    .home {
+        --home-index-gap: 2.5rem;
+        --home-index-width: clamp(9rem, 100vw - 36rem - 2rem - var(--home-index-gap) - 1rem, 12rem);
+    }
+    .home-index {
+        margin: 0;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(100% + var(--home-index-gap));
+        width: var(--home-index-width);
+    }
+    /* A different animation name, so it replays when the layout switches. */
+    .home-index nav { position: sticky; top: 1.5rem; animation-name: home-index-in-side; }
+}
+
+@media (min-width: 64rem) {
+    .home { --home-index-width: clamp(9rem, (100vw - 36rem) / 2 - var(--home-index-gap) - 1rem, 12rem); }
+}
+
+@keyframes home-index-in {
+    from { opacity: 0; transform: translateY(-0.5rem); }
+}
+
+@keyframes home-index-in-side {
+    from { opacity: 0; transform: translateX(0.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-index nav { animation: none; }
+}
+
+.home-index-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--fg);
+}
+
+.home-index ol { list-style: none; margin: 0; padding: 0; }
+
+.home-index li { margin: 0 0 0.75rem; }
+
+.home-index a {
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: var(--muted);
+    transition: color 0.15s;
+}
+
+.home-index time {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--subtle);
+    font-variant-numeric: tabular-nums;
+}
+
+.home-index a:hover span,
+.home-index a[aria-current] span { color: var(--fg); }
+
+.home-index a[aria-current] span { font-weight: 500; }
+
 
 /* Post list */
 .posts { margin: 2rem 0; }
