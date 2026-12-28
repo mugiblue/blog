@@ -1,6 +1,6 @@
 ---
 menu:
   main:
-    name: Home
+    name: Blog
     weight: -100
 ---
