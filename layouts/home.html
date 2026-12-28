@@ -13,6 +13,7 @@
         {{- with $paginator.Pages }}
         {{/* Before the posts in the HTML: shown here on small screens, moved to the right margin on wide ones. */}}
         <aside class="home-index" aria-label="Contents">
+            <div class="home-index-inner">
             <nav>
                 <p class="home-index-title">Contents</p>
                 <ol>
@@ -26,6 +27,14 @@
                     {{- end }}
                 </ol>
             </nav>
+            {{- if gt $paginator.TotalPages 1 }}
+            <nav class="home-index-pages" aria-label="Pages">
+                {{- with $paginator.Prev }}<a href="{{ .URL }}" rel="prev">← Newer</a>{{ else }}<span></span>{{ end }}
+                <span>{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+                {{- with $paginator.Next }}<a href="{{ .URL }}" rel="next">Older →</a>{{ else }}<span></span>{{ end }}
+            </nav>
+            {{- end }}
+            </div>
         </aside>
         {{- end }}
 

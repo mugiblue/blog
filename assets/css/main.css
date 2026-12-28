@@ -104,7 +104,7 @@ article > .page-title { margin-bottom: 0.5rem; }
 
 /* Small screens: in the flow, between the title and the posts. */
 .home-index { margin: 2rem 0 0; }
-.home-index nav { animation: home-index-in 0.25s ease; }
+.home-index-inner { animation: home-index-in 0.25s ease; }
 
 /*
  * From 50rem, Contents sits in the right margin as soon as it fits, outside
@@ -126,7 +126,7 @@ article > .page-title { margin-bottom: 0.5rem; }
         width: var(--home-index-width);
     }
     /* A different animation name, so it replays when the layout switches. */
-    .home-index nav { position: sticky; top: 1.5rem; animation-name: home-index-in-side; }
+    .home-index-inner { position: sticky; top: 1.5rem; animation-name: home-index-in-side; }
 }
 
 @media (min-width: 64rem) {
@@ -142,8 +142,24 @@ article > .page-title { margin-bottom: 0.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .home-index nav { animation: none; }
+    .home-index-inner { animation: none; }
 }
+
+.home-index-pages {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8125rem;
+    color: var(--subtle);
+    font-variant-numeric: tabular-nums;
+}
+
+.home-index-pages a { color: var(--muted); }
+.home-index-pages a:hover { color: var(--fg); }
+.home-index-pages > :last-child { text-align: right; }
 
 .home-index-title {
     margin: 0 0 0.5rem;
