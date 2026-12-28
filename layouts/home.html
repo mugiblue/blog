@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $pages := where site.RegularPages "Section" "in" site.Params.mainSections }}
-{{- $paginator := .Paginate $pages 5 }}
+{{- $paginator := .Paginate $pages }}
 <div class="home">
     <section class="home-posts">
         <h1 class="page-title">{{ site.Title }}</h1>
