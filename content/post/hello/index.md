@@ -21,8 +21,6 @@ I'll be writing this blog mostly for myself, with the intent of organizing my kn
 
 ## About the content
 
-The views and opinions shared on this blog are my own, and all the content is written by me. Neither English nor Japanese is my native language, so I apologize in advance if some things sound unnatural.
-
-The subjects I'll write about will be related to security, system development, and programming languages, though there isn't a particular schedule. I might also post CTF write-ups or conference reports.
+The views and opinions shared on this blog are my own, and all the content is written by me. The subjects I'll write about will be related to security, system development, and programming languages, though there isn't a particular schedule. I might also post CTF write-ups or conference reports.
 
 I hope this blog becomes a place I keep coming back to, to write about what excites me, and a place that sparks curiosity in the people who visit.
