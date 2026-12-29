@@ -1,5 +1,11 @@
 [goldmark]
 [goldmark.extensions]
+# Sources: `[^1]` in the text, `[^1]: ...` anywhere in the file.
+# The ID prefix keeps numbers unique when several posts share the home page.
+[goldmark.extensions.footnote]
+enable = true
+enableAutoIDPrefix = true
+
 [goldmark.extensions.passthrough]
 enable = true
 

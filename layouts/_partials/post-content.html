@@ -1,0 +1,5 @@
+{{- /* A post's content, with its footnotes shown as a titled "Sources" section. */ -}}
+{{- $title := cond (in (.Params.tags | default slice) "日本語") "出典" "Sources" -}}
+{{- $section := printf `<section class="sources" role="doc-endnotes"><h2>%s</h2>` $title -}}
+{{- $content := .Content | replaceRE `(?s)<div class="footnotes" role="doc-endnotes">\s*<hr>(.*)</div>\s*$` (printf `%s$1</section>` $section) -}}
+{{- return (safeHTML $content) -}}

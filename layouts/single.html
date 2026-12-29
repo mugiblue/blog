@@ -20,7 +20,7 @@
     {{- end }}
 
     <div class="prose">
-        {{ .Content }}
+        {{ partial "post-content.html" . }}
     </div>
 
     {{- if eq .Type "post" }}
