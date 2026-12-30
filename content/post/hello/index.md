@@ -13,9 +13,7 @@ image: ""
 
 I've had it in mind to create my own blog for a while, but I never quite gave myself the time to do it, nor did I have a precise idea of what I wanted to write about.
 
-I've recently noticed myself getting weaker at actually outputting things, whether it's verbalizing my ideas, writing information down in a structured way, or simply expressing myself in precise terms. A few years ago, I was able to write detailed documentation about my work. Now, I usually stop at listing bullet points about what I want to say, and let an AI agent do the heavy lifting for me (like most people do nowadays!).
-
-Writing for an LLM or AI agent is different from writing for a human audience. Writing helps clarify one's mind, just as sleep is essential for the brain to process and memorize new skills and information.
+I've recently noticed myself getting weaker at actually outputting things, whether it's verbalizing my ideas, writing information down in a structured way, or simply expressing myself in precise terms. A few years ago, I was able to write detailed documentation about my work. Now, I usually stop at listing bullet points about what I want to say, and let an AI agent do the heavy lifting for me.
 
 I'll be writing this blog mostly for myself, with the intent of organizing my knowledge, improving my understanding of certain subjects and sharing my experiments. If the things shared in this blog turn out to be useful to someone, I'd be happy.
 
