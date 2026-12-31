@@ -9,6 +9,7 @@
     --code-bg: #fafafa;   /* neutral-50 */
     --sans: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
     --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --column: 44rem;      /* fits code lines of about 80 characters */
     color-scheme: light;
 }
 
@@ -28,11 +29,12 @@ html {
 }
 
 body {
-    max-width: 36rem;
+    max-width: var(--column);
     margin: 2rem 1rem 0;
 }
 
-@media (min-width: 1024px) {
+/* Centered once a post's Contents fits next to it (see .toc-side). */
+@media (min-width: 69rem) {
     body { margin-left: auto; margin-right: auto; }
 }
 
@@ -207,6 +209,53 @@ article > .page-title { margin-bottom: 0.5rem; }
 .toc li { margin: 0.25rem 0; }
 .toc a:hover { color: var(--fg); }
 
+/*
+ * From 58rem, a post's Contents sits in the right margin as soon as it fits,
+ * outside the text column so the text does not move. Its width shrinks with
+ * the free space (12rem down to 9rem). Below 69rem the column is left-aligned,
+ * from 69rem it is centered (see body), so the free space differs.
+ */
+.toc-side { display: none; }
+
+@media (min-width: 58rem) {
+    .has-toc {
+        --toc-gap: 2.5rem;
+        --toc-width: clamp(9rem, 100vw - var(--column) - 2rem - var(--toc-gap) - 1rem, 12rem);
+        position: relative;
+    }
+    .has-toc .toc { display: none; }
+    .toc-side {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(100% + var(--toc-gap));
+        width: var(--toc-width);
+        font-size: 0.875rem;
+        line-height: 1.35;
+        color: var(--muted);
+    }
+    .toc-side-inner {
+        position: sticky;
+        top: 1.5rem;
+        max-height: calc(100vh - 3rem);
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+}
+
+@media (min-width: 69rem) {
+    .has-toc { --toc-width: clamp(9rem, (100vw - var(--column)) / 2 - var(--toc-gap) - 1rem, 12rem); }
+}
+
+.toc-side-title { margin: 0 0 0.5rem; font-weight: 500; color: var(--fg); }
+.toc-side ul { list-style: none; margin: 0; padding: 0; }
+.toc-side ul ul { margin-top: 0.5rem; padding-left: 0.75rem; }
+.toc-side li { margin: 0 0 0.5rem; }
+.toc-side a { transition: color 0.15s; }
+.toc-side a:hover, .toc-side a[aria-current] { color: var(--fg); }
+.toc-side a[aria-current] { font-weight: 500; }
+
 /* Prose */
 .prose { color: var(--text); overflow-wrap: break-word; }
 
@@ -312,7 +361,7 @@ code, pre { font-family: var(--mono); }
     margin: 1.5rem 0;
     padding: 0.5rem 0.75rem;
     overflow-x: auto;
-    font-size: 0.85rem;
+    font-size: 0.8125rem;
     line-height: 1.5;
     background: var(--code-bg) !important;
     border: 1px solid var(--border);
@@ -331,29 +380,30 @@ code, pre { font-family: var(--mono); }
 }
 
 /* Chroma line-number tables (lineNumbersInTable = true) */
+/* The box is on the wrapper, so it stays whole while long lines scroll inside it. */
 .prose .highlight {
     margin: 1.5rem 0;
-    /* The line-number table grows with long lines; scroll inside the column instead of widening the page. */
     overflow-x: auto;
-    scrollbar-width: none;
+    scrollbar-width: thin;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    tab-size: 4;
 }
-.prose .highlight pre { margin: 0; }
+.prose .highlight pre { margin: 0; border: 0; border-radius: 0; }
 .prose .highlight .chroma { background: var(--code-bg); }
 
 .prose .highlight .lntable {
     display: table;
     width: 100%;
+    max-width: none; /* .prose table shrinks to its content */
     margin: 0;
     white-space: normal;
     border-spacing: 0;
-    border: 1px solid var(--border);
-    border-radius: 0.5rem;
-    overflow: hidden;
     font-size: inherit;
 }
 
 .prose .highlight .lntable td { padding: 0; border: 0; }
-.prose .highlight .lntable pre { border: 0; border-radius: 0; }
 .prose .highlight .lntd:first-child pre { padding-right: 0; color: var(--subtle); user-select: none; }
 .prose .highlight .lntd:last-child { width: 100%; }
 

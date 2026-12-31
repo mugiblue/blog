@@ -1,5 +1,7 @@
 {{ define "main" }}
-<article>
+{{- $toc := .Params.toc | default site.Params.article.toc }}
+{{- $hasToc := and $toc (eq .Type "post") (gt (len (findRE "<h[2-4]" .Content)) 2) }}
+<article{{ if $hasToc }} class="has-toc"{{ end }}>
     {{- with .Params.avatar }}
     {{- with resources.Get . }}
     {{- $img := .Fill "256x256 q90" }}
@@ -11,12 +13,18 @@
     {{ partial "post-meta.html" . }}
     {{- end }}
 
-    {{- $toc := .Params.toc | default site.Params.article.toc }}
-    {{- if and $toc (eq .Type "post") (gt (len (findRE "<h[2-4]" .Content)) 2) }}
+    {{- if $hasToc }}
+    {{/* Small screens: folded, above the text. Wide screens: in the right margin. */}}
     <details class="toc">
         <summary>Contents</summary>
         {{ .TableOfContents }}
     </details>
+    <aside class="toc-side" aria-label="Contents">
+        <div class="toc-side-inner">
+            <p class="toc-side-title">Contents</p>
+            {{ .TableOfContents | replaceRE ` id="TableOfContents"` "" | safeHTML }}
+        </div>
+    </aside>
     {{- end }}
 
     <div class="prose">
@@ -42,4 +50,8 @@
     </footer>
     {{- end }}
 </article>
+{{- if $hasToc }}
+{{- $js := resources.Get "js/toc.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}
 {{ end }}
