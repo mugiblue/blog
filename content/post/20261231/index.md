@@ -3,7 +3,7 @@ title: "Calling TypeScript 7.1 API from Go using a Node script"
 slug: "calling-typescript-from-go"
 date: 2026-12-31T18:00:00+09:00
 lastmod: 2026-12-31T18:00:00+09:00
-draft: true
+draft: false
 description: "For a project I've been building during the holidays, I wanted to call TypeScript API from Go. In this post, I'll be talking about the available options to achieve this and how to do it with a small Node script."
 tags: ["TypeScript", "Go"]
 image: ""
