@@ -31,7 +31,7 @@ So, the main options I identified were:
 
 1. Run `tsc` from Go. This is the simplest approach, but it only reports errors (not calls or symbols).
 2. Run a Node (or Deno, or Bun) script alongside my Go application and exchange JSON messages with it. I have to manage a separate process, but I can use the official API.
-3. Use a third-party library. I found [MetaCall](https://github.com/metacall/core), a runtime that lets Go call a JavaScript function directly.
+3. Use a third-party library. I found MetaCall[^metacall], a runtime that lets Go call a JavaScript function directly.
 
 I first tried MetaCall because I was curious about it, but noticed the latest Go package doesn't compile with MetaCall 0.9.20, the latest version available for macOS.
 
@@ -189,4 +189,6 @@ I might go with a different approach in the future if I find more limitations as
 
 [^ts70]: Microsoft, [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
 
-[^docs]: Microsoft, [Understanding the TypeScript 7 API](https://github.com/microsoft/TypeScript/blob/eb2510fad3728ceac7a3359cc56fe76e36e12d39/packages/typescript/docs/API.md#snapshots-and-resource-management), from a [pull request](https://github.com/microsoft/TypeScript/pull/65981) that isn't merged yet
+[^metacall]: MetaCall, [metacall/core](https://github.com/metacall/core)
+
+[^docs]: Microsoft, [Understanding the TypeScript 7 API](https://github.com/microsoft/TypeScript/blob/eb2510fad3728ceac7a3359cc56fe76e36e12d39/packages/typescript/docs/API.md#snapshots-and-resource-management)
