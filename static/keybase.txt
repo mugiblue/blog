@@ -1,0 +1,75 @@
+==================================================================
+https://keybase.io/yamarin
+--------------------------------------------------------------------
+
+I hereby claim:
+
+  * I am an admin of https://yamarin.me
+  * I am yamarin (https://keybase.io/yamarin) on keybase.
+  * I have a public key with fingerprint 12D6 3AE6 A64D ABE3 EF73  87AD 884E 8AF4 CCFE F49F
+
+To do so, I am signing this object:
+
+{
+  "body": {
+    "key": {
+      "eldest_kid": "0120a114646cc34a84b550b700ae7538da95a73ca728372f0d79a93f54c8c55b48fe0a",
+      "fingerprint": "12d63ae6a64dabe3ef7387ad884e8af4ccfef49f",
+      "host": "keybase.io",
+      "key_id": "884e8af4ccfef49f",
+      "kid": "010187fd3e35fa66e404b50c45c51de132b489729e9e002556732ec425b5e6156d690a",
+      "uid": "eaaa6f9ee8bf027d5dcd0c3eacadd319",
+      "username": "yamarin"
+    },
+    "service": {
+      "hostname": "yamarin.me",
+      "protocol": "https:"
+    },
+    "type": "web_service_binding",
+    "version": 1
+  },
+  "ctime": 1798686894,
+  "expire_in": 157680000,
+  "prev": "c6fb50f18ad77b56279a5bcd81c532a0972bba5f64aef39c5baa07dd1773a2f6",
+  "seqno": 11,
+  "tag": "signature"
+}
+
+which yields the signature:
+
+-----BEGIN PGP MESSAGE-----
+Version: Keybase OpenPGP v2.1.17
+Comment: https://keybase.io/crypto
+
+yMNmAnicbVJ9TJVVHL6Xqy5YfIRfuf6IXjTXBtf367wf5MjQhDUhbQrBtNt5z3te
+fIH7wb2Xry6CwC4DahksCpypZWIjJl/WXQuqi4CICAnT6V00VtSYMEkFzJXRuSz/
+aOucP85+vz3Pc57fc05/uMkQZqxJq1sY+XvhlPGKv7HAkAuGznsoxa6WUAkeKhev
+HDhPxS63JVdXqQSKZlgaMgwv8AJCHA8lXgGAVkSahlgEnKRCGUCRQ1BkJU5kNVoV
+ZShzGuCRhABQeEnDNKTiKE23ZWOnw6nb3ESWYVWBg1iAAq9CBXNYEzlJhKok8ViC
+Go+QhjVe1gjxsN0VZBBzCnRhs24nPVJYVuz9D/6xb5qRRE3lMAc0KAiYp4lzGvEA
+AUbFDMcSa7LIyljGNM0CIIgcixHPAgVggQGCKsgrvgtW5DCEUNBkjCVFo1lRBSpS
+acRhiKCqcowcBLqw0watmKBLoBWSQakjcRRpFuoIB3MNDvJfgJkUcZTDaXfbkT2P
+9A+73Q5XQpDnLnEEgUVYsfwrYVF0m0pCJIxC7HTpdhuVwBAkcutBTUaUJYFsmY+j
+cLFDd2KLHkQAUZBosoL34EIiiQSNBKExElRFUQECSx4MKEiVGAQ4FtIkFEWBQBN4
+iDVORkCBkBZVlRFFDrKaQAWHyrfZiTZDfMJsounSs23QXeDE1JE+/8FVBmOYYc3q
+kODvMoSFRj3+c6dNUYYby2iZ6h2dTvrkXnvfyf7Nu7v7hIfbap85tRR+56PAVMA6
+2HO1HV04ZhmPzor5seLAelNKZvr4raJVW/ac/bpsw44kY6D3z9c60/cPlG6dN/yx
+9rgK6itfaU82TE96pYuLcprW8v1YpCEchJa/tOvKpsnyn4oPJX1YW+bNW5p5c+Gd
+xp2+7x517Zt0NB2dqqo8aejYdEkR2ryfeRvupj0xk+Nbei98Y3RKN04dfCOy5URH
+orGCORNYrplAr9ecGEurj0vZW73WMzyRzDzdbx6Yxm2J+eYcU9dN32zs8vAXjq1i
++c8j1owOE8pcX5ksMFn2t6fiY3m58EatddL/6e3W+c6oxsvejOpjad+YFJ/twIt6
+yM2zec3nmq63ZruqwroHQ2en55598NC/PDvX/5en8YfLY7beatQW8kuFYZ9/l2Ey
+u6km/aAHYM/F6q9ixtd0zjRdO31fSHBkMptDWFuk5cydF8wf5xy7/evvi8/NRjQ9
+P7K9IbpbC3Rx70dnrb602Lun9cG1L99qiVmXWlPkmwfGzvDB8W/LIupi46X8q4FU
+bn6Hs3zE2lwe6Re9+fWvls63LX7+W8mT9xs+2FJ1YZh9d6c7z7xxjql76lbyUM5E
+yOhoafz289t6inYXu9aVntuwP3HhUPO0717G8b2BysYqm/H6EGORi8IG7z462hPh
+qn554B//Rcqn
+=hlUY
+-----END PGP MESSAGE-----
+
+And finally, I am proving ownership of this host by posting or
+appending to this document.
+
+View my publicly-auditable identity here: https://keybase.io/yamarin
+
+==================================================================
