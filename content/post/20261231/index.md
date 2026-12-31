@@ -29,9 +29,9 @@ In July 2026, TypeScript 7.0 was released with its compiler rewritten from TypeS
 
 So, the main options I identified were:
 
-1. Run `tsc` from Go. This is the simplest approach, but it only reports errors (not calls or symbols).
+1. Run `tsc` from Go. This is the simplest approach, but it only tells us whether the code has errors, not which functions it calls or where they come from.
 2. Run a Node (or Deno, or Bun) script alongside my Go application and exchange JSON messages with it. I have to manage a separate process, but I can use the official API.
-3. Use a third-party library. I found MetaCall[^metacall], a runtime that lets Go call a JavaScript function directly.
+3. Use a third-party library. I found a library called MetaCall[^metacall], a runtime that lets Go call a JavaScript function directly.
 
 I first tried MetaCall because I was curious about it, but noticed the latest Go package doesn't compile with MetaCall 0.9.20, the latest version available for macOS.
 
