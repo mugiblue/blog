@@ -1,11 +1,8 @@
-# Hugo build output
 /public/
 /resources/_gen/
 .hugo_build.lock
 
-# Editor / OS
 assets/jsconfig.json
 .DS_Store
 
-# Drafts live in a separate private repo (mugiblue/blog-drafts), cloned here.
 /drafts/

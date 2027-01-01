@@ -1,11 +1,8 @@
 baseURL = "https://yamarin.me/"
 title = "yamarin"
 
-# Single-language site (English chrome). Individual posts may be written in
-# Japanese and tagged "日本語" — see archetypes/post.md.
 defaultContentLanguage = "en"
 
-# Required for correct .Summary / .WordCount on Japanese content
 hasCJKLanguage = true
 
 enableRobotsTXT = true
@@ -27,6 +24,6 @@ tag = "tags"
 category = "categories"
 
 [sitemap]
-changefreq = "weekly"
+changefreq = "monthly"
 filename = "sitemap.xml"
 priority = 0.5
